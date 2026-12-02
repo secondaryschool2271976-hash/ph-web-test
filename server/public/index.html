@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>معاهد الفراعنة العليا | البوابة الأكاديمية والتعليمية</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpg">
+  
+  <!-- Fonts & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- QR Code & Barcode Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- SheetJS (Excel .xlsx / .xls / .csv parser & exporter) -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            pharaoh: {
+              gold: '#D4AF37',
+              goldLight: '#F5E7B2',
+              goldDark: '#997316',
+              navy: '#0F1C3F',
+              navyLight: '#1E3264',
+              navyDark: '#080E21',
+              papyrus: '#F9F6EE',
+              papyrusDark: '#EFE9D9',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+    }
+    .card-gold-gradient {
+      background: linear-gradient(135deg, #0F1C3F 0%, #080E21 60%, #1a2a54 100%);
+      border: 2px solid #D4AF37;
+    }
+    .gold-shine {
+      background: linear-gradient(90deg, #D4AF37, #F5E7B2, #D4AF37);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printableArea, #printableArea *,
+      #modalCourseRegPreviewContainer, #modalCourseRegPreviewContainer * {
+        visibility: visible;
+      }
+      #printableArea, #modalCourseRegPreviewContainer {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+    @keyframes rtlNewsMarquee {
+      0% {
+        left: 0%;
+        transform: translateX(-100%);
+      }
+      100% {
+        left: 100%;
+        transform: translateX(0%);
+      }
+    }
+    .news-ticker-viewport {
+      position: relative;
+      overflow: hidden;
+      height: 1.5rem;
+      direction: ltr;
+    }
+    .news-ticker-track {
+      position: absolute;
+      top: 0;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      direction: rtl;
+      will-change: transform, left;
+      animation: rtlNewsMarquee 32s linear infinite;
+    }
+    .news-ticker-viewport:hover .news-ticker-track,
+    .news-ticker-viewport:active .news-ticker-track {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-pharaoh-gold selection:text-pharaoh-navyDark">
+
+  <!-- Top Animated Announcement Ticker Bar (شريط الأخبار المتحرك من اليمين لليسار طبيعياً) -->
+  <div id="newsTickerBar" class="bg-gradient-to-r from-pharaoh-navyDark via-pharaoh-navy to-pharaoh-navyLight text-pharaoh-goldLight text-xs py-2 px-3 sm:px-4 border-b border-pharaoh-gold/30 flex items-center gap-3 no-print overflow-hidden shadow-sm">
+    <!-- Static Badge -->
+    <div class="flex items-center gap-1.5 bg-gradient-to-r from-pharaoh-gold to-amber-400 text-pharaoh-navyDark px-3 py-1 rounded-lg font-black text-xs shrink-0 shadow-md border border-pharaoh-goldLight/40 z-10 select-none">
+      <span class="w-2 h-2 rounded-full bg-emerald-700 animate-ping"></span>
+      <span class="whitespace-nowrap">📢 شريط الأخبار</span>
+    </div>
+
+    <!-- RTL CSS Marquee Container -->
+    <div class="flex-1 news-ticker-viewport">
+      <div id="newsTickerTrack" class="news-ticker-track text-xs sm:text-sm font-bold tracking-wide">
+        <span id="newsTickerTextDisplay" class="text-white font-black drop-shadow-sm">
+          معاهد الفراعنة العليا للحاسب الآلي ونظم المعلومات والإدارة والسياحة والفنادق ★ لعام دراسي 2026-2027 • أهلاً بكم في البوابة الأكاديمية الرسمية لمعاهد الفراعنة العليا • نظم معلومات الأعمال • إدارة الأعمال • علوم الحاسب • الشعبة العامة • سياحة وإدارة الضيافة • دراسات سياحية • إدارة الضيافة • إدارة الأعمال السياحية • إدارة الفنادق • الإرشاد السياحي
+        </span>
+      </div>
+    </div>
+
+    <!-- Admin Edit News Ticker Button -->
+    <button
+      id="newsTickerEditBtn"
+      type="button"
+      onclick="openAdminNewsTickerModal()"
+      class="hidden shrink-0 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-pharaoh-gold hover:text-pharaoh-navyDark text-pharaoh-goldLight border border-pharaoh-gold/40 text-[11px] font-black transition flex items-center gap-1 z-10"
+      title="تعديل نص شريط الأخبار (مسؤول النظام)"
+    >
+      <i data-lucide="pencil" class="w-3 h-3"></i>
+      <span class="hidden sm:inline">تعديل الأخبار</span>
+    </button>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="bg-pharaoh-navyDark text-white shadow-xl sticky top-0 z-40 border-b border-pharaoh-gold/30 no-print">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5">
+      <div class="flex items-center justify-between gap-2 sm:gap-3 h-16 sm:h-20">
+        
+        <!-- Logo Only (Flush Right) -->
+        <div class="flex items-center cursor-pointer shrink-0" onclick="navigateTo('home')" title="معاهد الفراعنة العليا">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white flex items-center justify-center p-1 border-2 border-pharaoh-gold shadow-lg shadow-pharaoh-gold/30 shrink-0 overflow-hidden hover:scale-105 transition">
+            <img src="/assets/logo.jpg" alt="شعار معاهد الفراعنة العليا" class="w-full h-full object-contain">
+          </div>
+        </div>
+
+        <!-- Navigation Links (Dynamic by Role - Flush Right in RTL, Never Clipped) -->
+        <nav id="mainNavLinks" class="hidden md:flex flex-1 min-w-0 items-center justify-start gap-1 overflow-x-auto custom-scrollbar px-1 py-1">
+          <!-- Populated by JS -->
+        </nav>
+
+        <!-- User Controls / Auth Buttons -->
+        <div id="authHeaderControls" class="flex items-center gap-2 shrink-0">
+          <!-- Populated by JS -->
+        </div>
+
+      </div>
+
+      <!-- Mobile Navigation Scrollbar -->
+      <div id="mobileNavLinks" class="md:hidden flex items-center gap-2 overflow-x-auto py-2.5 border-t border-slate-700/60 custom-scrollbar">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Toast Container -->
+  <div id="toastContainer" class="fixed top-24 left-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Main Dynamic View Container -->
+  <main id="appContainer" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Views will be injected here dynamically -->
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="bg-pharaoh-navyDark text-slate-400 border-t border-pharaoh-gold/20 py-8 px-4 sm:px-6 text-sm no-print mt-12">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-white border border-pharaoh-gold/60 flex items-center justify-center p-1 shrink-0 overflow-hidden shadow-sm">
+          <img src="/assets/logo.jpg" alt="شعار معاهد الفراعنة العليا" class="w-full h-full object-contain">
+        </div>
+        <div>
+          <p class="font-bold text-white text-base">معاهد الفراعنة العليا</p>
+          <p class="text-xs text-slate-400">نظم معلومات الأعمال • إدارة الأعمال • علوم الحاسب • سياحة وإدارة الضيافة • دراسات سياحية • إدارة الضيافة • إدارة الأعمال السياحية • إدارة الفنادق • الإرشاد السياحي</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-300">
+        <span class="flex items-center gap-1.5">
+          <i data-lucide="calendar-clock" class="w-4 h-4 text-emerald-400"></i>
+          جداول المحاضرات والامتحانات والنتائج المعتمدة
+        </span>
+        <span class="flex items-center gap-1.5">
+          <i data-lucide="shield-check" class="w-4 h-4 text-sky-400"></i>
+          بوابة أكاديمية آمنة ومشفرة
+        </span>
+        <span class="flex items-center gap-1.5">
+          <i data-lucide="badge-check" class="w-4 h-4 text-pharaoh-gold"></i>
+          إصدار كارنيهات الطلاب الرقمية
+        </span>
+      </div>
+
+      <div onclick="handleDevSecretTap()" class="text-xs text-center md:text-left text-slate-400 select-none">
+        جميع الحقوق الأكاديمية والبرمجية محفوظة &copy; 2026
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- MODALS CONTAINER                                         -->
+  <!-- ======================================================== -->
+
+  <!-- Modal: Upload Lecture / File or Add External Link to Cloudflare R2 -->
+  <div id="uploadModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-pharaoh-gold/30 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-pharaoh-navy text-pharaoh-gold flex items-center justify-center">
+            <i data-lucide="cloud-upload" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-lg text-pharaoh-navy">رفع ملف أو إضافة رابط — Cloudflare R2</h3>
+            <p class="text-xs text-slate-500">ارفع ملفاً مباشرة للسحابة أو أضف رابط يوتيوب / قناة / منشور / موقع للطلاب</p>
+          </div>
+        </div>
+        <button onclick="closeModal('uploadModal')" class="text-slate-400 hover:text-rose-500 p-2 rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="modalUploadForm" class="mt-6 space-y-4" onsubmit="handleModalUpload(event)">
+        
+        <!-- File Drop Area -->
+        <div id="modalDropZone" class="border-2 border-dashed border-slate-300 hover:border-pharaoh-gold rounded-2xl p-5 text-center cursor-pointer bg-slate-50 transition" onclick="document.getElementById('modalFileInput').click()">
+          <input type="file" id="modalFileInput" class="hidden" onchange="handleModalFileSelect(this)">
+          <div id="modalDropPrompt">
+            <i data-lucide="file-up" class="w-9 h-9 text-pharaoh-goldDark mx-auto mb-2"></i>
+            <p class="text-sm font-bold text-slate-700">اضغط لاختيار ملف، أو اسحبه هنا <span class="text-xs font-normal text-slate-400">(اختياري إذا أضفت رابطاً بالأسفل)</span></p>
+            <p class="text-xs text-slate-400 mt-1">الصيغ المدعومة: PDF، صور، Word، Excel، PowerPoint، MP4، ZIP (حتى 100 ميجابايت)</p>
+          </div>
+          <div id="modalSelectedFile" class="hidden items-center justify-between bg-white p-3 rounded-xl border border-slate-200">
+            <div class="flex items-center gap-3 text-right">
+              <span id="modalFileExt" class="px-2.5 py-1 bg-pharaoh-navy text-pharaoh-gold font-bold text-xs rounded-lg uppercase">PDF</span>
+              <div>
+                <p id="modalFileName" class="text-xs font-bold text-slate-800 truncate max-w-xs"></p>
+                <p id="modalFileSize" class="text-[11px] text-slate-400"></p>
+              </div>
+            </div>
+            <button type="button" onclick="event.stopPropagation(); clearModalFile();" class="text-rose-500 hover:bg-rose-50 p-1.5 rounded-lg">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- External Link Input (YouTube / Channel / Post / Drive / Any URL) -->
+        <div class="bg-sky-50/70 border border-sky-200 rounded-2xl p-3.5 space-y-1.5">
+          <label for="modalUploadExternalUrl" class="flex items-center gap-1.5 text-xs font-black text-pharaoh-navy">
+            <i data-lucide="link-2" class="w-4 h-4 text-sky-600"></i>
+            <span>إضافة رابط خارجي (اختياري — رابط يوتيوب، قناة، منشور، Google Drive، أو أي رابط)</span>
+          </label>
+          <input
+            type="text"
+            id="modalUploadExternalUrl"
+            dir="ltr"
+            placeholder="https://youtube.com/... أو https://drive.google.com/... أو أي رابط آخر"
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-sky-200 bg-white focus:ring-2 focus:ring-sky-500 outline-none font-mono text-left"
+          >
+          <p class="text-[11px] text-slate-500">يمكنك إضافة رابط فقط بدون رفع ملف، أو رفع ملف وإرفاق رابط معه في نفس الوقت.</p>
+        </div>
+
+        <!-- Form Fields -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">اسم المحاضرة أو الملف أو الرابط *</label>
+            <input type="text" id="modalUploadTitle" required placeholder="مثال: المحاضرة 3 - التحليل المالي" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">اسم المادة الدراسية *</label>
+            <input type="text" id="modalUploadSubject" required placeholder="مثال: تخطيط موارد المؤسسات" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الفرقة الدراسية *</label>
+            <select id="modalUploadYear" onchange="syncDepartmentSelectByYear('modalUploadYear', 'modalUploadDept')" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none bg-white">
+              <option value="الفرقة الأولى">الفرقة الأولى</option>
+              <option value="الفرقة الثانية">الفرقة الثانية</option>
+              <option value="الفرقة الثالثة" selected>الفرقة الثالثة</option>
+              <option value="الفرقة الرابعة">الفرقة الرابعة</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الشعبة / القسم *</label>
+            <select id="modalUploadDept" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none bg-white">
+              <option value="MIS" selected>نظم معلومات الأعمال</option>
+              <option value="BA">إدارة الأعمال</option>
+              <option value="CS">علوم الحاسب</option>
+              <option value="TS">دراسات سياحية</option>
+              <option value="HM">إدارة الضيافة</option>
+              <option value="TG">إرشاد سياحي</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">تصنيف المحتوى *</label>
+            <select id="modalUploadCategory" onchange="toggleModalUploadAssignmentFields()" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none bg-white">
+              <option value="محاضرة" selected>محاضرة دراسية (تضاف لقائمة المحاضرات)</option>
+              <option value="فيديو">فيديو أو رابط يوتيوب / قناة / منشور (يضاف للفيديوهات والروابط)</option>
+              <option value="كتاب">مرجع علمي أو كتاب (يضاف لقسم المراجع)</option>
+              <option value="واجب">واجب أو تكليف (يضاف لقسم التكليفات فقط)</option>
+              <option value="شيت عملي">شيت عملي وسكاشن (يضاف للمحاضرات والمواد العلمية)</option>
+              <option value="ملخص">ملخص أو بنك أسئلة (يضاف للمحاضرات والمواد العلمية)</option>
+            </select>
+          </div>
+          <div id="modalUploadDueDateWrap" class="hidden sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3 bg-amber-50/70 border border-amber-200 rounded-2xl p-3">
+            <div>
+              <label class="block text-xs font-bold text-amber-900 mb-1">آخر موعد لتسليم التكليف</label>
+              <input type="date" id="modalUploadDueDate" class="w-full px-3 py-2 text-xs font-bold rounded-xl border border-amber-300 bg-white focus:ring-2 focus:ring-pharaoh-gold outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-amber-900 mb-1">تعليمات / وصف التكليف (اختياري)</label>
+              <input type="text" id="modalUploadDescription" placeholder="مثال: تسليم الحل بصيغة PDF قبل الموعد" class="w-full px-3 py-2 text-xs rounded-xl border border-amber-300 bg-white focus:ring-2 focus:ring-pharaoh-gold outline-none">
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div id="modalUploadProgressContainer" class="hidden space-y-1 pt-2">
+          <div class="flex justify-between text-xs font-bold text-slate-600">
+            <span>جاري الرفع والحفظ في سحابة Cloudflare R2...</span>
+            <span id="modalUploadPercent">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="modalUploadProgressBar" class="h-full bg-pharaoh-gold transition-all duration-200" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-4 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeModal('uploadModal')" class="px-5 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-100 rounded-xl">إلغاء</button>
+          <button type="submit" id="modalUploadSubmitBtn" class="px-6 py-2.5 text-sm font-bold text-pharaoh-navyDark bg-pharaoh-gold hover:bg-amber-400 rounded-xl shadow-md transition flex items-center gap-2">
+            <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+            <span>بدء الرفع / حفظ الرابط</span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Student Assignment Submission -->
+  <div id="submissionModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-pharaoh-gold/30">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div>
+          <h3 class="font-black text-lg text-pharaoh-navy" id="submissionModalTitle">تسليم حل الواجب</h3>
+          <p class="text-xs text-slate-500" id="submissionModalSubject"></p>
+        </div>
+        <button onclick="closeModal('submissionModal')" class="text-slate-400 hover:text-rose-500 p-2 rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="studentSubmissionForm" class="mt-6 space-y-4" onsubmit="handleStudentSubmission(event)">
+        <input type="hidden" id="submissionAssignmentId">
+        
+        <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl text-xs text-amber-900 leading-relaxed">
+          💡 سيتم رفع ملف الحل وتخزينه في سحابة Cloudflare R2 وربطه بكودك الأكاديمي ليتسنى لدكتور المادة تقييمه.
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ملف الحل (PDF / DOCX / ZIP / صورة) *</label>
+          <input type="file" id="submissionFileInput" required class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-pharaoh-navy file:text-pharaoh-gold hover:file:bg-pharaoh-navyLight cursor-pointer">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات أو تعليق لأستاذ المادة (اختياري)</label>
+          <textarea id="submissionNotesInput" rows="3" placeholder="اكتب أي ملاحظة عن الحل هنا..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none"></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-4 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeModal('submissionModal')" class="px-5 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-100 rounded-xl">إلغاء</button>
+          <button type="submit" id="submissionSubmitBtn" class="px-6 py-2.5 text-sm font-bold text-pharaoh-navyDark bg-pharaoh-gold hover:bg-amber-400 rounded-xl shadow-md transition flex items-center gap-2">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>إرسال الحل للدكتور</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Grade Submission (Doctor / Admin) -->
+  <div id="gradeModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-pharaoh-gold/30">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="font-black text-base text-pharaoh-navy">رصد درجة وتقييم تسليم الطالب</h3>
+        <button onclick="closeModal('gradeModal')" class="text-slate-400 hover:text-rose-500 p-1.5 rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="gradeForm" class="mt-4 space-y-4" onsubmit="handleGradeSubmit(event)">
+        <input type="hidden" id="gradeSubmissionId">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">الدرجة المستحقة (مثال: 10/10 أو 9.5) *</label>
+          <input type="text" id="gradeInput" required placeholder="10/10" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none font-bold">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات أستاذ المادة وتوجيهاته</label>
+          <textarea id="gradeNotesInput" rows="2" placeholder="أداء ممتاز أو ملاحظات للتعديل..." class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('gradeModal')" class="px-4 py-2 text-xs font-bold text-slate-500 hover:bg-slate-100 rounded-xl">إلغاء</button>
+          <button type="submit" class="px-5 py-2 text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 rounded-xl shadow">حفظ التقييم</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add New Exam Schedule (Admin) -->
+  <div id="addExamModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-pharaoh-gold/30">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <h3 class="font-black text-lg text-pharaoh-navy">إضافة ميعاد امتحان جديد</h3>
+        <button onclick="closeModal('addExamModal')" class="text-slate-400 hover:text-rose-500 p-2 rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="addExamForm" class="mt-6 space-y-4" onsubmit="handleAddExamSubmit(event)">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">اسم المادة الدراسية *</label>
+            <input type="text" id="examSubjectInput" required placeholder="مثال: بحوث العمليات" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الفرقة الدراسية *</label>
+            <select id="examYearInput" onchange="syncDepartmentSelectByYear('examYearInput', 'examDeptInput')" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none bg-white">
+              <option value="1">الفرقة الأولى</option>
+              <option value="2">الفرقة الثانية</option>
+              <option value="3" selected>الفرقة الثالثة</option>
+              <option value="4">الفرقة الرابعة</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">القسم / الشعبة *</label>
+            <select id="examDeptInput" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none bg-white">
+              <option value="MIS">نظم معلومات الأعمال</option>
+              <option value="BA">إدارة الأعمال</option>
+              <option value="CS">علوم الحاسب</option>
+              <option value="TS">دراسات سياحية</option>
+              <option value="HM">إدارة الضيافة</option>
+              <option value="TG">إرشاد سياحي</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ الامتحان *</label>
+            <input type="date" id="examDateInput" required class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">وقت البدء *</label>
+            <input type="text" id="examTimeInput" required placeholder="مثال: 09:00 ص" value="09:00 ص" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">مكان الامتحان (المدرج / القاعة) *</label>
+            <input type="text" id="examHallInput" required placeholder="مثال: مدرج الفراعنة رقم (1)" value="مدرج الفراعنة رقم (1)" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+          </div>
+        </div>
+
+        <div class="pt-4 flex justify-end gap-3">
+          <button type="button" onclick="closeModal('addExamModal')" class="px-5 py-2 text-sm font-bold text-slate-500 hover:bg-slate-100 rounded-xl">إلغاء</button>
+          <button type="submit" class="px-6 py-2 text-sm font-bold bg-pharaoh-navy text-pharaoh-gold hover:bg-pharaoh-navyLight rounded-xl shadow">إضافة للجدول</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add New Lecture Schedule Entry (Admin) -->
+  <div id="addLectureScheduleModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-pharaoh-gold/30 max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-pharaoh-navy text-pharaoh-gold flex items-center justify-center">
+            <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-lg text-pharaoh-navy">إضافة ميعاد محاضرة جديد</h3>
+            <p class="text-[11px] text-slate-500">يُضاف مباشرة إلى قسم «جدول المحاضرات»</p>
+          </div>
+        </div>
+        <button onclick="closeModal('addLectureScheduleModal')" class="text-slate-400 hover:text-rose-500 p-2 rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="addLectureScheduleForm" class="mt-6 space-y-4" onsubmit="handleAddLectureScheduleSubmit(event)">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">اسم المادة الدراسية *</label>
+            <input type="text" id="lecSchedSubjectInput" required placeholder="مثال: قواعد البيانات المتقدمة" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">يوم المحاضرة *</label>
+            <select id="lecSchedDayInput" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none bg-white font-bold">
+              <option value="السبت">السبت</option>
+              <option value="الأحد">الأحد</option>
+              <option value="الإثنين">الإثنين</option>
+              <option value="الثلاثاء">الثلاثاء</option>
+              <option value="الأربعاء">الأربعاء</option>
+              <option value="الخميس">الخميس</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">أستاذ المادة (اختياري)</label>
+            <input type="text" id="lecSchedDoctorInput" placeholder="مثال: د. محمد علي" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الفرقة الدراسية *</label>
+            <select id="lecSchedYearInput" onchange="syncDepartmentSelectByYear('lecSchedYearInput', 'lecSchedDeptInput')" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none bg-white">
+              <option value="1">الفرقة الأولى</option>
+              <option value="2" selected>الفرقة الثانية</option>
+              <option value="3">الفرقة الثالثة</option>
+              <option value="4">الفرقة الرابعة</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">القسم / الشعبة *</label>
+            <select id="lecSchedDeptInput" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none bg-white">
+              <option value="MIS">نظم معلومات الأعمال</option>
+              <option value="BA">إدارة الأعمال</option>
+              <option value="CS">علوم الحاسب</option>
+              <option value="THM">سياحة وإدارة الضيافة</option>
+              <option value="TG">الإرشاد السياحي</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">وقت البدء *</label>
+            <input type="text" id="lecSchedStartTimeInput" required placeholder="مثال: 09:00 ص" value="09:00 ص" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">وقت الانتهاء (اختياري)</label>
+            <input type="text" id="lecSchedEndTimeInput" placeholder="مثال: 11:00 ص" value="11:00 ص" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">المدرج / القاعة / المعمل *</label>
+            <input type="text" id="lecSchedHallInput" required placeholder="مثال: مدرج (2) أو معمل الحاسب (1)" value="مدرج الفراعنة رقم (1)" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+          </div>
+        </div>
+
+        <div class="pt-4 flex justify-end gap-3">
+          <button type="button" onclick="closeModal('addLectureScheduleModal')" class="px-5 py-2 text-sm font-bold text-slate-500 hover:bg-slate-100 rounded-xl">إلغاء</button>
+          <button type="submit" id="addLectureScheduleSubmitBtn" class="px-6 py-2 text-sm font-bold bg-pharaoh-navy text-pharaoh-gold hover:bg-pharaoh-navyLight rounded-xl shadow">إضافة لجدول المحاضرات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Upload Schedule Image / PDF (Admin) -->
+  <div id="uploadScheduleImageModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-pharaoh-gold/40 max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow">
+            <i data-lucide="image-plus" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-lg text-pharaoh-navy">رفع صورة أو ملف جدول رسمي (محاضرات / امتحانات)</h3>
+            <p class="text-xs text-slate-500">يدعم PDF وجميع صيغ الصور (JPG, PNG, WEBP, GIF, BMP, SVG, TIFF, AVIF, HEIC...) مع إمكانية التكبير والتحميل</p>
+          </div>
+        </div>
+        <button onclick="closeModal('uploadScheduleImageModal')" class="text-slate-400 hover:text-rose-500 p-2 rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="uploadScheduleImageForm" class="mt-5 space-y-4" onsubmit="handleUploadScheduleImageSubmit(event)">
+        <!-- Image / PDF Picker with Live Preview -->
+        <div class="border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-2xl p-5 text-center cursor-pointer bg-slate-50 transition" onclick="document.getElementById('scheduleImageFileInput').click()">
+          <input type="file" id="scheduleImageFileInput" accept="image/*,application/pdf,.pdf,.png,.jpg,.jpeg,.webp,.gif,.bmp,.svg,.tif,.tiff,.avif,.heic,.heif,.ico,.jfif" class="hidden" onchange="handleScheduleImageFileSelect(this)">
+          <div id="scheduleImageDropPrompt">
+            <i data-lucide="image-up" class="w-10 h-10 text-emerald-600 mx-auto mb-2"></i>
+            <p class="text-sm font-black text-slate-700">اضغط لاختيار صورة أو ملف PDF الجدول من جهازك</p>
+            <p class="text-xs text-slate-400 mt-1">الصيغ المدعومة: جميع صيغ الصور (JPG, PNG, WEBP, GIF, BMP, SVG, TIFF, AVIF, HEIC...) وملفات PDF</p>
+          </div>
+          <div id="scheduleImagePreviewBox" class="hidden space-y-3">
+            <img id="scheduleImageThumb" src="" alt="معاينة صورة الجدول" class="hidden max-h-56 mx-auto rounded-xl border border-slate-200 shadow-sm object-contain bg-white">
+            <div id="scheduleImagePdfBadge" class="hidden py-4 px-5 bg-rose-50 border border-rose-200 rounded-xl inline-flex items-center gap-2 text-rose-700 font-black text-xs">
+              <i data-lucide="file-text" class="w-5 h-5"></i>
+              <span>ملف PDF جاهز للرفع</span>
+            </div>
+            <div class="flex items-center justify-center gap-3 text-xs">
+              <span id="scheduleImageFileName" class="font-bold text-slate-700 truncate max-w-xs"></span>
+              <button type="button" onclick="event.stopPropagation(); clearScheduleImageFile();" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold">
+                تغيير الصورة
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">نوع الجدول *</label>
+            <select id="scheduleImageTypeInput" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none bg-white font-bold">
+              <option value="lectures">📚 جدول المحاضرات</option>
+              <option value="exams">📝 جدول الامتحانات</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">عنوان الجدول *</label>
+            <input type="text" id="scheduleImageTitleInput" required placeholder="مثال: جدول محاضرات الفرقة الثانية - الترم الأول" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الفرقة الدراسية</label>
+            <select id="scheduleImageYearInput" onchange="syncDepartmentSelectByYear('scheduleImageYearInput', 'scheduleImageDeptInput', true)" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none bg-white">
+              <option value="0">جميع الفرق الدراسية</option>
+              <option value="1">الفرقة الأولى</option>
+              <option value="2">الفرقة الثانية</option>
+              <option value="3">الفرقة الثالثة</option>
+              <option value="4">الفرقة الرابعة</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">القسم / الشعبة</label>
+            <select id="scheduleImageDeptInput" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none bg-white">
+              <option value="ALL">جميع الأقسام والشعب (عام)</option>
+              <option value="MIS">نظم معلومات الأعمال</option>
+              <option value="BA">إدارة الأعمال</option>
+              <option value="CS">علوم الحاسب</option>
+              <option value="GEN">عامة (الفرقة الأولى)</option>
+              <option value="THM">سياحة وإدارة الضيافة (الفرقة الثانية)</option>
+              <option value="TS">دراسات سياحية (الفرقة الثالثة)</option>
+              <option value="HM">إدارة الضيافة (الفرقة الثالثة)</option>
+              <option value="TBA">إدارة الأعمال السياحية (الفرقة الرابعة)</option>
+              <option value="HOT">إدارة الفنادق (الفرقة الرابعة)</option>
+              <option value="TG">الإرشاد السياحي</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات إضافية (اختياري)</label>
+            <input type="text" id="scheduleImageNotesInput" placeholder="مثال: يبدأ العمل بالجدول من الأسبوع القادم" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeModal('uploadScheduleImageModal')" class="px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 rounded-xl">إلغاء</button>
+          <button type="submit" id="uploadScheduleImageSubmitBtn" class="px-6 py-2.5 text-xs sm:text-sm font-black bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-md transition flex items-center gap-2">
+            <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+            <span>رفع ونشر صورة الجدول</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Fullscreen Schedule Image Lightbox -->
+  <div id="scheduleImageLightboxModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6" onclick="if (event.target === this) closeModal('scheduleImageLightboxModal')">
+    <div class="bg-slate-900 border border-pharaoh-gold/40 rounded-3xl max-w-5xl w-full max-h-[94vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-white/10 text-white">
+        <div class="min-w-0">
+          <h3 id="lightboxScheduleTitle" class="font-black text-sm sm:text-base text-pharaoh-goldLight truncate">معاينة صورة الجدول</h3>
+          <p id="lightboxScheduleMeta" class="text-[11px] text-slate-300 mt-0.5"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="lightboxScheduleDownloadBtn" href="#" target="_blank" download class="px-3.5 py-1.5 bg-pharaoh-gold hover:bg-amber-400 text-pharaoh-navyDark font-black text-xs rounded-xl flex items-center gap-1.5 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>فتح / تحميل</span>
+          </a>
+          <button onclick="closeModal('scheduleImageLightboxModal')" class="text-slate-300 hover:text-white bg-white/10 hover:bg-rose-600 p-2 rounded-xl transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+      <div class="flex-1 overflow-auto p-3 sm:p-5 flex items-center justify-center bg-black/40 custom-scrollbar">
+        <img id="lightboxScheduleImg" src="" alt="صورة الجدول" class="max-w-full max-h-[76vh] object-contain rounded-xl shadow-lg bg-white">
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Student Card Full View / Print -->
+  <div id="cardModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-pharaoh-gold/40 relative">
+      <button onclick="closeModal('cardModal')" class="absolute top-4 left-4 text-slate-400 hover:text-rose-500 p-2 rounded-xl no-print">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+
+      <div class="text-center mb-6 no-print">
+        <h3 class="text-xl font-black text-pharaoh-navy">الكارنيه الجامعي الرقمي المعتمد</h3>
+        <p class="text-xs text-slate-500">بطاقة الطالب الإلكترونية لمعاهد الفراعنة العليا للعام الأكاديمي 2026/2027</p>
+      </div>
+
+      <!-- Printable Area -->
+      <div id="printableArea" class="flex justify-center">
+        <div id="modalCardPreviewContainer" class="w-full">
+          <!-- Injected Card DOM -->
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3 no-print">
+        <button onclick="window.print()" class="px-6 py-2.5 text-xs font-bold bg-pharaoh-navy text-pharaoh-gold rounded-xl shadow flex items-center gap-2 hover:bg-pharaoh-navyLight">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>طباعة الكارنيه الرسمي</span>
+        </button>
+        <button onclick="closeModal('cardModal')" class="px-5 py-2.5 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Official Course Registration Form Print View -->
+  <div id="courseRegFormModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-pharaoh-gold/40 relative max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <button onclick="closeModal('courseRegFormModal')" class="absolute top-4 left-4 text-slate-400 hover:text-rose-500 p-2 rounded-xl no-print">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+
+      <div class="text-center mb-5 no-print">
+        <h3 class="text-xl font-black text-pharaoh-navy">استمارة تسجيل المقررات الرسمية (نظام الساعات المعتمدة)</h3>
+        <p class="text-xs text-slate-500">معاهد الفراعنة العليا • شؤون التعليم والطلاب • العام الجامعي 2026/2027</p>
+      </div>
+
+      <div id="modalCourseRegPreviewContainer">
+        <!-- Injected Registration Form HTML -->
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3 no-print">
+        <button onclick="window.print()" class="px-6 py-2.5 text-xs font-bold bg-pharaoh-navy text-pharaoh-gold rounded-xl shadow flex items-center gap-2 hover:bg-pharaoh-navyLight">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>طباعة الاستمارة الرسمية</span>
+        </button>
+        <button onclick="closeModal('courseRegFormModal')" class="px-5 py-2.5 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Custom Course (إضافة مقرر دراسي مخصص بحرية تامة) -->
+  <div id="addCustomCourseModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-pharaoh-gold/40 relative max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <button onclick="closeModal('addCustomCourseModal')" class="absolute top-4 left-4 text-slate-400 hover:text-rose-500 p-2 rounded-xl">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="text-right space-y-1 mb-6 pb-3 border-b border-slate-100">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pharaoh-gold/20 text-pharaoh-navyDark font-black text-xs mb-1">
+          <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-pharaoh-navy"></i>
+          <span>حرية الاختيار والتسجيل</span>
+        </div>
+        <h3 class="text-xl font-black text-pharaoh-navy">إضافة مقرر دراسي جديد للقائمة</h3>
+        <p class="text-xs text-slate-500">
+          أدخل بيانات أي مادة ترغب في تسجيلها ضمن خطتك الدراسية بنظام الساعات المعتمدة وسوف تضاف فوراً لسلتك.
+        </p>
+      </div>
+
+      <form id="addCustomCourseForm" class="space-y-4" onsubmit="handleAddNewCourseSubmit(event)">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">اسم المقرر الدراسي *</label>
+          <input type="text" id="customCourseNameInput" required placeholder="مثال: التسويق المتقدم، دراسات الجدوى، لغة فرنسية..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">كود المقرر (اختياري)</label>
+            <input type="text" id="customCourseCodeInput" placeholder="مثال: ELEC-201" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">عدد الساعات المعتمدة *</label>
+            <select id="customCourseHoursInput" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none bg-white font-bold">
+              <option value="3" selected>3 ساعات معتمدة (قياسي)</option>
+              <option value="2">2 ساعة معتمدة</option>
+              <option value="1">1 ساعة معتمدة</option>
+              <option value="4">4 ساعات معتمدة</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الفرقة الدراسية</label>
+            <select id="customCourseYearInput" onchange="syncDepartmentSelectByYear('customCourseYearInput', 'customCourseDeptInput', true)" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none bg-white">
+              <option value="1" selected>الفرقة الأولى</option>
+              <option value="2">الفرقة الثانية</option>
+              <option value="3">الفرقة الثالثة</option>
+              <option value="4">الفرقة الرابعة</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">نوع المادة</label>
+            <select id="customCourseTypeInput" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none bg-white">
+              <option value="اختياري" selected>اختياري (ساعات معتمدة)</option>
+              <option value="إجباري">إجباري</option>
+              <option value="متطلب جامعة">متطلب جامعة حر</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الشعبة / التخصص</label>
+            <select id="customCourseDeptInput" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none bg-white">
+              <option value="ALL" selected>متاح لكافة الشعب والأقسام (عام)</option>
+              <option value="MIS">نظم معلومات الأعمال</option>
+              <option value="BA">إدارة الأعمال</option>
+              <option value="CS">علوم الحاسب</option>
+              <option value="GEN">عامة</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">أستاذ المادة (اختياري)</label>
+            <input type="text" id="customCourseDoctorInput" placeholder="مثال: د. هيئة التدريس" class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">وصف موجز للمادة</label>
+          <textarea id="customCourseDescInput" rows="2" placeholder="وصف محتوى المقرر وأهدافه التعليمية..." class="w-full px-3.5 py-2 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('addCustomCourseModal')" class="px-5 py-2.5 text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+            إلغاء
+          </button>
+          <button type="submit" class="px-6 py-2.5 text-xs font-black bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-lg transition flex items-center gap-1.5 active:scale-95">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>إضافة المقرر واختياره فوراً</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Multi-Channel (WhatsApp & Telegram) Free 6-Digit OTP Verification -->
+  <div id="telegramOtpModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-emerald-400/40 relative animate-in fade-in zoom-in duration-200">
+      <button onclick="closeModal('telegramOtpModal')" class="absolute top-4 left-4 text-slate-400 hover:text-rose-500 p-2 rounded-xl">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Modal Header -->
+      <div class="text-center space-y-2 mb-5">
+        <div id="otpHeaderIcon" class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 text-[#25D366] border border-emerald-100 flex items-center justify-center shadow-inner transition-all">
+          <i data-lucide="message-square" class="w-7 h-7"></i>
+        </div>
+        <h3 id="otpHeaderTitle" class="text-xl font-black text-slate-900">التحقق من رقم الهاتف (واتساب / تيليجرام)</h3>
+        <p class="text-xs text-slate-500">
+          خدمة مجانية 100% لإرسال كود التحقق فورياً بدون أي اشتراكات أو تكلفة رسائل SMS
+        </p>
+      </div>
+
+      <!-- Channel Selection: WhatsApp or Telegram -->
+      <div class="mb-4">
+        <label class="block text-xs font-bold text-slate-700 mb-1.5 text-right">
+          اختر وسيلة استلام الكود المفضلة لديك:
+        </label>
+        <div class="grid grid-cols-2 gap-2">
+          <!-- WhatsApp Channel Button -->
+          <button 
+            type="button" 
+            id="otpChannelWhatsAppBtn" 
+            onclick="switchOtpChannel('whatsapp')"
+            class="py-2.5 px-3 rounded-xl border-2 border-[#25D366] bg-emerald-50 text-[#128C7E] font-black text-xs flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4 text-[#25D366]"></i>
+            <span>عبر واتساب 💬</span>
+          </button>
+
+          <!-- Telegram Channel Button -->
+          <button 
+            type="button" 
+            id="otpChannelTelegramBtn" 
+            onclick="switchOtpChannel('telegram')"
+            class="py-2.5 px-3 rounded-xl border-2 border-slate-200 hover:border-[#229ED9] bg-white text-slate-600 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95"
+          >
+            <i data-lucide="send" class="w-4 h-4 text-[#229ED9]"></i>
+            <span>عبر تيليجرام ✈️</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Target Phone Display -->
+      <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 mb-4 text-center">
+        <span class="text-xs text-slate-500 block mb-0.5">رقم الهاتف المراد التحقق منه:</span>
+        <span id="otpTargetPhoneDisplay" class="font-mono font-black text-base text-pharaoh-navy tracking-wider">010XXXXXXXX</span>
+      </div>
+
+      <!-- Step 1: Open Channel Link -->
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center justify-between">
+            <span id="otpStep1Label">الخطوة 1: استلام الكود على حسابك في واتساب</span>
+            <span class="text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full font-bold">مجاني 100%</span>
+          </label>
+          <a 
+            id="otpActionLinkBtn" 
+            href="#" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="w-full py-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm rounded-xl shadow-md flex items-center justify-center gap-2 transition active:scale-95"
+          >
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span id="otpActionLinkText">فتح واتساب واستلام الكود فوراً 💬</span>
+          </a>
+          <!-- Backwards-compatible invisible link anchor -->
+          <a id="otpTelegramLinkBtn" href="#" target="_blank" class="hidden"></a>
+          <p id="otpInstructionText" class="text-[11px] text-slate-500 mt-1.5 leading-relaxed text-right">
+            📌 اضغط على الزر، سيفتح لك تطبيق واتساب مباشرة لتأكيد رقمك وتلقي كود التحقق السري المكون من 6 أرقام.
+          </p>
+        </div>
+
+        <!-- Step 2: Enter 6-digit Code -->
+        <div class="pt-1">
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">
+            الخطوة 2: أدخل كود التحقق المكون من 6 أرقام *
+          </label>
+          <input 
+            type="text" 
+            id="otpInputCode" 
+            maxlength="6" 
+            inputmode="numeric" 
+            pattern="[0-9]*" 
+            placeholder="● ● ● ● ● ●" 
+            autocomplete="one-time-code"
+            class="w-full text-center tracking-[0.5em] font-mono text-2xl font-black py-3 rounded-xl border-2 border-slate-300 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 outline-none transition"
+          >
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="space-y-2 pt-2">
+          <button 
+            type="button" 
+            id="otpConfirmBtn" 
+            onclick="handleVerifyOtpCode()" 
+            class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm rounded-xl shadow-md transition flex items-center justify-center gap-2 active:scale-95"
+          >
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>تأكيد الكود وتوثيق رقم الهاتف</span>
+          </button>
+
+          <div class="flex items-center justify-between px-1 pt-1">
+            <button 
+              type="button" 
+              id="otpResendBtn" 
+              onclick="resendOtpCode()" 
+              disabled
+              class="text-xs text-slate-400 hover:text-pharaoh-navy disabled:cursor-not-allowed font-bold transition flex items-center gap-1"
+            >
+              <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+              <span>إعادة إرسال الكود (<span id="otpCountdown">60</span> ثانية)</span>
+            </button>
+
+            <button 
+              type="button" 
+              onclick="closeModal('telegramOtpModal')" 
+              class="text-xs text-slate-500 hover:text-rose-500 font-bold"
+            >
+              إلغاء
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Add Single Student Manually -->
+  <div id="adminAddStudentModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-pharaoh-gold/40 max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-pharaoh-navy text-pharaoh-gold flex items-center justify-center shadow">
+            <i data-lucide="user-plus" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-lg text-pharaoh-navy">إضافة طالب جديد يدوياً (صلاحية الأدمن)</h3>
+            <p class="text-xs text-slate-500">يتم قيد الطالب وتخصيص الكود الجامعي له ليتمكن من الدخول بالرقم القومي والكود</p>
+          </div>
+        </div>
+        <button onclick="closeModal('adminAddStudentModal')" class="text-slate-400 hover:text-rose-500 p-2 rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="adminAddStudentForm" class="mt-6 space-y-4" onsubmit="handleAdminAddStudentSubmit(event)">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">الاسم الرباعي للطالب *</label>
+            <input type="text" id="adminStdFullName" required placeholder="أدخل الاسم الرباعي للطالب كما بالبطاقة" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الرقم القومي المصري (14 رقماً) *</label>
+            <input type="text" id="adminStdNationalId" required maxlength="14" placeholder="أدخل الرقم القومي (14 رقماً)" oninput="handleNationalIdLiveCheck(this.value, 'adminStdNatIdFeedback')" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none font-mono">
+            <div id="adminStdNatIdFeedback" class="mt-1 text-[11px]"></div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الكود الجامعي للطالب (اختياري)</label>
+            <input type="text" id="adminStdCode" placeholder="يُولّد تلقائياً إن تُرك فارغاً" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none font-mono uppercase">
+            <p class="text-[11px] text-slate-400 mt-1">يمكنك كتابة كود مخصص أو تركه فارغاً للتوليد الآلي</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الفرقة الدراسية *</label>
+            <select id="adminStdYear" onchange="syncDepartmentSelectByYear('adminStdYear', 'adminStdDept')" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none bg-white">
+              <option value="الفرقة الأولى" selected>الفرقة الأولى</option>
+              <option value="الفرقة الثانية">الفرقة الثانية</option>
+              <option value="الفرقة الثالثة">الفرقة الثالثة</option>
+              <option value="الفرقة الرابعة">الفرقة الرابعة</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الشعبة / القسم الأكاديمي *</label>
+            <select id="adminStdDept" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none bg-white">
+              <option value="MIS" selected>نظم معلومات الأعمال</option>
+              <option value="BA">إدارة الأعمال</option>
+              <option value="CS">علوم الحاسب</option>
+              <option value="GEN">عامة</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">رقم هاتف الطالب (اختياري)</label>
+            <input type="tel" id="adminStdPhone" placeholder="01012345678" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none font-mono">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">اسم ولي الأمر (اختياري)</label>
+            <input type="text" id="adminStdParentName" placeholder="مثال: محمود مصطفى_الأب" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">رقم تليفون ولي الأمر (اختياري)</label>
+            <input type="tel" id="adminStdParentPhone" placeholder="01098765432" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none font-mono">
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeModal('adminAddStudentModal')" class="px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 rounded-xl">إلغاء</button>
+          <button type="submit" id="adminAddStudentSubmitBtn" class="px-6 py-2.5 text-xs sm:text-sm font-black bg-pharaoh-gold hover:bg-amber-400 text-pharaoh-navyDark rounded-xl shadow-md transition flex items-center gap-2">
+            <i data-lucide="user-check" class="w-4 h-4"></i>
+            <span>حفظ وإضافة الطالب للنظام</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Bulk Import Students via Excel / CSV -->
+  <div id="adminBulkImportStudentsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl border border-emerald-400/40 max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow">
+            <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-lg text-pharaoh-navy">استيراد بيانات الطلاب من شيت إكسيل (Excel / CSV)</h3>
+            <p class="text-xs text-slate-500">ارفع ملف إكسيل (.xlsx / .xls / .csv) وسيقوم النظام بقراءته وإضافة جميع الطلاب للسيرفر دفعة واحدة</p>
+          </div>
+        </div>
+        <button onclick="closeModal('adminBulkImportStudentsModal')" class="text-slate-400 hover:text-rose-500 p-2 rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-5">
+        <!-- Template Download & Instructions -->
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="space-y-1.5 text-right">
+            <h4 class="text-xs sm:text-sm font-black text-emerald-900 flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-4 h-4 text-emerald-700"></i>
+              فرز وتقسيم ذكي تلقائي للشيتات والفرق الدراسية:
+            </h4>
+            <p class="text-[11px] sm:text-xs text-emerald-800 leading-relaxed">
+              • يدعم رفع <strong>ملف إكسيل واحد يحتوي على عدة شيتات (الفرق الأربعة معاً)</strong> ويقرأها كلها تلقائياً.<br>
+              • يتعرف تلقائياً على <strong>الكود الجامعي والفرقة والشعبة والبيانات</strong> لكل طالب ولكل شيت؛ ولو كان الشيت بدون اسم يستنتج الفرقة من الرقم القومي، ولو وُجدت <strong>أعمدة أو شيت للمواد المسجلة</strong> داخل نفس الملف يكتشفها تلقائياً لترحيلها للطلاب.
+            </p>
+          </div>
+          <button type="button" onclick="downloadStudentsExcelTemplate()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow flex items-center gap-1.5 whitespace-nowrap shrink-0 transition active:scale-95">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>تحميل نموذج متعدد الفرق (.xlsx)</span>
+          </button>
+        </div>
+
+        <!-- Excel File Picker -->
+        <div class="border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-2xl p-6 text-center cursor-pointer bg-slate-50 transition" onclick="document.getElementById('bulkStudentsFileInput').click()">
+          <input type="file" id="bulkStudentsFileInput" multiple accept=".xlsx,.xls,.csv" class="hidden" onchange="handleBulkStudentsFileSelect(event)">
+          <i data-lucide="upload-cloud" class="w-10 h-10 text-emerald-600 mx-auto mb-2"></i>
+          <p class="text-sm font-black text-slate-700">اضغط لاختيار ملف إكسيل أو عدة ملفات (.xlsx / .xls / .csv) — يدعم أكثر من 5000 طالب</p>
+          <p id="bulkSelectedFileName" class="text-xs text-slate-400 mt-1">عند اختيار ملف ثانٍ يتم إضافته ودمجه مع الشيتات الحالية دون مسح الشيت الأول</p>
+        </div>
+
+        <!-- Preview Area -->
+        <div id="bulkPreviewSection" class="hidden space-y-4">
+          <!-- Smart Re-Upload / In-Place File Update Notice -->
+          <div id="bulkReuploadNoticeBanner" class="hidden rounded-2xl p-3.5 border border-sky-300 bg-sky-50 text-sky-950 text-xs font-bold flex items-start gap-2.5">
+            <i data-lucide="refresh-cw" class="w-4 h-4 text-sky-600 shrink-0 mt-0.5"></i>
+            <span id="bulkReuploadNoticeText"></span>
+          </div>
+
+          <!-- Detected Sheets Smart Breakdown Cards -->
+          <div id="bulkSheetsBreakdownWrapper" class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-xs sm:text-sm font-black text-pharaoh-navy flex items-center gap-1.5">
+                <i data-lucide="layers" class="w-4 h-4 text-emerald-600"></i>
+                <span>الشيتات المكتشفة والتصنيف التلقائي لكل فرقة وشعبة:</span>
+              </h4>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] text-slate-500 font-bold">يمكنك إضافة ملف إكسيل آخر فوقها أو تعديل الفرقة والشعبة</span>
+                <button type="button" onclick="resetBulkImportModal()" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-black transition">
+                  مسح المعاينة الحالية
+                </button>
+              </div>
+            </div>
+            <div id="bulkSheetsBreakdownContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-100 p-3 rounded-xl">
+            <div class="flex items-center gap-2 text-xs font-bold text-slate-700">
+              <i data-lucide="table" class="w-4 h-4 text-pharaoh-navy"></i>
+              <span id="bulkPreviewSummaryText">تم قراءة 0 صف</span>
+            </div>
+            <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer select-none">
+              <input type="checkbox" id="bulkUpdateExistingCheckbox" checked onchange="rebuildBulkPreviewFromSheets()" class="w-4 h-4 rounded accent-emerald-600">
+              <span>تحديث تلقائي للبيانات المعدلة عند إعادة رفع نفس الملف (بدون تكرار أو أخطاء)</span>
+            </label>
+          </div>
+
+          <div class="max-h-64 overflow-auto border border-slate-200 rounded-2xl custom-scrollbar">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-pharaoh-navyDark text-pharaoh-goldLight sticky top-0">
+                <tr>
+                  <th class="p-2.5">#</th>
+                  <th class="p-2.5">الشيت</th>
+                  <th class="p-2.5">الاسم</th>
+                  <th class="p-2.5">الرقم القومي</th>
+                  <th class="p-2.5">الكود الجامعي</th>
+                  <th class="p-2.5">الشعبة</th>
+                  <th class="p-2.5">الفرقة</th>
+                  <th class="p-2.5">الحالة</th>
+                </tr>
+              </thead>
+              <tbody id="bulkPreviewTableBody" class="divide-y divide-slate-100 bg-white">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Embedded Courses Notice (إن وجدت مواد مسجلة مدمجة بنفس الملف) -->
+        <div id="bulkEmbeddedCoursesBanner" class="hidden rounded-2xl p-4 border border-indigo-200 bg-indigo-50 text-xs text-indigo-950 space-y-2"></div>
+
+        <!-- Import Results Box -->
+        <div id="bulkImportResultBox" class="hidden rounded-2xl p-4 border text-xs space-y-2"></div>
+
+        <!-- Actions -->
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-3">
+          <button type="button" onclick="resetBulkImportModal(); closeModal('adminBulkImportStudentsModal');" class="px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 rounded-xl">إغلاق</button>
+          <button type="button" id="bulkConfirmUploadBtn" onclick="confirmBulkStudentsUpload()" disabled class="px-6 py-2.5 text-xs sm:text-sm font-black bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white rounded-xl shadow-md transition flex items-center gap-2">
+            <i data-lucide="database" class="w-4 h-4"></i>
+            <span>رفع وحفظ الطلاب على السيرفر</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Add Doctor -->
+  <div id="adminAddDoctorModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-pharaoh-gold/40 max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-pharaoh-navy text-pharaoh-gold flex items-center justify-center shadow">
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-lg text-pharaoh-navy">إضافة عضو هيئة تدريس (دكتور)</h3>
+            <p class="text-xs text-slate-500">يتمكن الدكتور بعدها من الدخول لبوابته عبر الرقم القومي المسجل هنا</p>
+          </div>
+        </div>
+        <button onclick="closeModal('adminAddDoctorModal')" class="text-slate-400 hover:text-rose-500 p-2 rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="adminAddDoctorForm" class="mt-6 space-y-4" onsubmit="handleAdminAddDoctorSubmit(event)">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">اسم الدكتور / عضو هيئة التدريس *</label>
+          <input type="text" id="adminDocName" required placeholder="مثال: د. محمد علي عبد الله" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">الرقم القومي المصري (14 رقماً) *</label>
+          <input type="text" id="adminDocNationalId" required maxlength="14" placeholder="أدخل الرقم القومي (14 رقماً)" oninput="handleNationalIdLiveCheck(this.value, 'adminDocNatIdFeedback')" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none font-mono">
+          <div id="adminDocNatIdFeedback" class="mt-1 text-[11px]"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">القسم / الشعبة الأكاديمية *</label>
+            <select id="adminDocDept" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none bg-white">
+              <option value="MIS" selected>نظم معلومات الأعمال</option>
+              <option value="BA">إدارة الأعمال</option>
+              <option value="CS">علوم الحاسب</option>
+              <option value="GEN">الشعبة العامة (الفرقة الأولى)</option>
+              <option value="THM">سياحة وإدارة الضيافة (الفرقة الثانية)</option>
+              <option value="TS">دراسات سياحية (الفرقة الثالثة)</option>
+              <option value="HM">إدارة الضيافة (الفرقة الثالثة)</option>
+              <option value="TBA">إدارة الأعمال السياحية (الفرقة الرابعة)</option>
+              <option value="HOT">إدارة الفنادق (الفرقة الرابعة)</option>
+              <option value="TG">الإرشاد السياحي</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف (اختياري)</label>
+            <input type="tel" id="adminDocPhone" placeholder="01012345678" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none font-mono">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">المادة الدراسية / التخصص *</label>
+          <input type="text" id="adminDocSubject" required placeholder="مثال: محاسبة التكاليف / اللوجستيات وسلاسل الإمداد" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+        </div>
+
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeModal('adminAddDoctorModal')" class="px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 rounded-xl">إلغاء</button>
+          <button type="submit" id="adminAddDoctorSubmitBtn" class="px-6 py-2.5 text-xs sm:text-sm font-black bg-pharaoh-navy hover:bg-pharaoh-navyLight text-pharaoh-gold rounded-xl shadow-md transition flex items-center gap-2">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span>حفظ وإضافة الدكتور للنظام</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Block Student (حظر طالب برسالة مخصصة أو افتراضية) -->
+  <div id="adminBlockStudentModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-rose-300 max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-rose-600 text-white flex items-center justify-center shadow">
+            <i data-lucide="ban" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="blockModalTitle" class="font-black text-lg text-rose-700">حظر طالب من دخول المنظومة</h3>
+            <p class="text-xs text-slate-500">يتم إيقاف دخول الطالب مؤقتاً دون حذف بياناته من النظام</p>
+          </div>
+        </div>
+        <button onclick="closeModal('adminBlockStudentModal')" class="text-slate-400 hover:text-rose-500 p-2 rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="adminBlockStudentForm" class="mt-5 space-y-4" onsubmit="handleAdminBlockStudentSubmit(event)">
+        <input type="hidden" id="blockStudentTargetId">
+
+        <!-- Target Student Info Card -->
+        <div class="bg-rose-50/70 border border-rose-200 rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-bold text-rose-600">الطالب المحدد للحظر:</p>
+            <p id="blockStudentTargetName" class="text-sm font-black text-slate-900 mt-0.5">—</p>
+            <p id="blockStudentTargetMeta" class="text-xs font-mono text-slate-600 mt-0.5">—</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-xl bg-rose-100 text-rose-700 text-[11px] font-black shrink-0">
+            حظر بدون حذف
+          </span>
+        </div>
+
+        <!-- Custom Block Message -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">
+            الرسالة التي ستظهر للطالب عند محاولة تسجيل الدخول (اختياري):
+          </label>
+          <textarea
+            id="blockStudentReasonInput"
+            rows="3"
+            placeholder="اتركه فارغاً لاستخدام الرسالة الافتراضية: يرجى التواصل مع شؤون الطلاب لأنه يوجد مشكلة بخصوص بياناتك."
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none leading-relaxed"
+          ></textarea>
+          <p class="text-[11px] text-slate-500 mt-1.5 flex items-start gap-1.5">
+            <i data-lucide="info" class="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5"></i>
+            <span>في حال ترك الحقل فارغاً، ستظهر للطالب الرسالة الافتراضية تلقائياً: <strong class="text-slate-700">"يرجى التواصل مع شؤون الطلاب لأنه يوجد مشكلة بخصوص بياناتك."</strong></span>
+          </p>
+        </div>
+
+        <!-- Quick Preset Messages -->
+        <div class="space-y-1.5">
+          <p class="text-[11px] font-bold text-slate-500">رسائل سريعة جاهزة (اضغط للاختيار):</p>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="applyBlockPresetMessage('يرجى التواصل مع شؤون الطلاب لأنه يوجد مشكلة بخصوص بياناتك.')" class="px-2.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 rounded-lg border border-slate-200 transition">
+              الرسالة الافتراضية
+            </button>
+            <button type="button" onclick="applyBlockPresetMessage('تم إيقاف الحساب مؤقتاً لحين سداد المصروفات الدراسية ومراجعة شؤون الطلاب.')" class="px-2.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 rounded-lg border border-slate-200 transition">
+              مراجعة المصروفات
+            </button>
+            <button type="button" onclick="applyBlockPresetMessage('يرجى التوجه إلى مكتب شؤون الطلاب لاستكمال الأوراق والمستندات المطلوبة لتفعيل حسابك.')" class="px-2.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 rounded-lg border border-slate-200 transition">
+              استكمال الأوراق
+            </button>
+            <button type="button" onclick="applyBlockPresetMessage('تم حظر حسابك مؤقتاً بقرار إداري، يرجى مراجعة إدارة معاهد الفراعنة العليا.')" class="px-2.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 rounded-lg border border-slate-200 transition">
+              قرار إداري
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeModal('adminBlockStudentModal')" class="px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 rounded-xl">إلغاء</button>
+          <button type="submit" id="adminBlockStudentSubmitBtn" class="px-6 py-2.5 text-xs sm:text-sm font-black bg-rose-600 hover:bg-rose-700 text-white rounded-xl shadow-md transition flex items-center gap-2">
+            <i data-lucide="ban" class="w-4 h-4"></i>
+            <span>تأكيد حظر الطالب</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Manage & Delete Uploaded Excel Sheets (حذف شيت طلاب بالكامل دفعة واحدة) -->
+  <div id="adminImportBatchesModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-rose-300/70 max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-rose-600 text-white flex items-center justify-center shadow">
+            <i data-lucide="folder-kanban" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-lg text-pharaoh-navy">إدارة شيتات الإكسيل المرفوعة</h3>
+            <p class="text-xs text-slate-500">يمكنك استعراض طلاب أي شيت مرفوع أو حذفه بالكامل دفعة واحدة بضغطة زر</p>
+          </div>
+        </div>
+        <button onclick="closeModal('adminImportBatchesModal')" class="text-slate-400 hover:text-rose-500 p-2 rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="mt-4 bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-900 flex items-start gap-2.5">
+        <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+        <p class="leading-relaxed">
+          عند حذف أي شيت من القائمة أدناه، سيتم حذف <strong>جميع الطلاب الذين تم استيرادهم من خلال هذا الشيت دفعة واحدة</strong> فقط، دون التأثير على الطلاب المضافين يدوياً أو المرفوعين في شيتات أخرى.
+        </p>
+      </div>
+
+      <div id="importBatchesListContainer" class="mt-5 space-y-3">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-end">
+        <button type="button" onclick="closeModal('adminImportBatchesModal')" class="px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Doctor/Admin Upload Exam Results Excel Sheet (رفع شيت نتائج الاختبارات وتوزيعها تلقائياً بخصوصية تامة) -->
+  <div id="uploadExamResultsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl border border-pharaoh-gold/50 max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pharaoh-navy to-indigo-800 text-pharaoh-gold flex items-center justify-center shadow">
+            <i data-lucide="award" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-lg text-pharaoh-navy">رفع شيت نتائج اختبار (ميدتيرم / فاينل / أعمال سنة)</h3>
+            <p class="text-xs text-slate-500">يحلل النظام ملف الإكسيل تلقائياً ويوزع درجة كل طالب بخصوصية تامة عبر الرقم القومي أو الاسم</p>
+          </div>
+        </div>
+        <button onclick="closeModal('uploadExamResultsModal')" class="text-slate-400 hover:text-rose-500 p-2 rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4">
+        <!-- Info & Privacy Notice -->
+        <div class="bg-indigo-50/90 border border-indigo-200 rounded-2xl p-4 text-xs text-indigo-950 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="font-black text-indigo-900 flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-4 h-4 text-indigo-700"></i>
+              <span>🔒 توزيع ذكي وخصوصية تامة لكل طالب:</span>
+            </p>
+            <button type="button" onclick="downloadExamResultsExcelTemplate()" class="px-3 py-1.5 bg-indigo-700 hover:bg-indigo-800 text-white font-bold rounded-xl text-[11px] flex items-center gap-1.5 transition shadow-sm">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>تحميل نموذج شيت نتائج (.xlsx)</span>
+            </button>
+          </div>
+          <p class="leading-relaxed">
+            حدد <strong>الشعبة والفرقة ونوع الاختبار</strong> ثم ارفع شيت الإكسيل (<code>.xlsx / .xls / .csv</code>) الذي يحتوي على <strong>(الرقم القومي أو اسم الطالب) + الدرجة</strong>.
+            سيقوم النظام تلقائياً بربط كل درجة بصاحبها وإظهارها لطلاب هذه الفرقة والشعبة فقط — بحيث يرى كل طالب <strong>درجته الشخصية فقط</strong> دون رؤية درجات زملائه.
+          </p>
+        </div>
+
+        <!-- Exam Metadata Form -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">نوع الاختبار <span class="text-rose-500">*</span></label>
+            <select id="examResultTypeInput" onchange="handleExamResultTypeChange()" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold text-slate-800 focus:border-pharaoh-gold focus:outline-none">
+              <option value="ميدتيرم">ميدتيرم (Midterm)</option>
+              <option value="فاينل">فاينل (نهاية الفصل)</option>
+              <option value="أعمال سنة">أعمال سنة</option>
+              <option value="عملي">اختبار عملي / شفوي</option>
+              <option value="كويز">كويز / اختبار قصير</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">الفرقة الدراسية <span class="text-rose-500">*</span></label>
+            <select id="examResultYearInput" onchange="syncDepartmentSelectByYear('examResultYearInput', 'examResultDeptInput'); refreshExamResultsPreviewMatching();" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold text-slate-800 focus:border-pharaoh-gold focus:outline-none">
+              <option value="1">الفرقة الأولى</option>
+              <option value="2">الفرقة الثانية</option>
+              <option value="3">الفرقة الثالثة</option>
+              <option value="4">الفرقة الرابعة</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">الشعبة / القسم <span class="text-rose-500">*</span></label>
+            <select id="examResultDeptInput" onchange="refreshExamResultsPreviewMatching()" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold text-slate-800 focus:border-pharaoh-gold focus:outline-none">
+              <option value="MIS">نظم معلومات الأعمال</option>
+              <option value="BA">إدارة الأعمال</option>
+              <option value="CS">علوم الحاسب</option>
+              <option value="GEN">عامة</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">اسم المادة الدراسية <span class="text-rose-500">*</span></label>
+            <input type="text" id="examResultSubjectInput" placeholder="مثال: هندسة البرمجيات والذكاء الاصطناعي" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-bold focus:border-pharaoh-gold focus:outline-none">
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">الدرجة العظمى</label>
+              <input type="number" id="examResultMaxScoreInput" value="20" min="1" max="1000" step="0.5" onchange="refreshExamResultsPreviewMatching()" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-black text-center focus:border-pharaoh-gold focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">درجة النجاح</label>
+              <input type="number" id="examResultPassScoreInput" value="10" min="0" max="1000" step="0.5" onchange="refreshExamResultsPreviewMatching()" class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-black text-center focus:border-pharaoh-gold focus:outline-none">
+            </div>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">عنوان إضافي للكشف (اختياري)</label>
+            <input type="text" id="examResultTitleInput" placeholder="يُملأ تلقائياً مثل: نتيجة ميدتيرم — هندسة البرمجيات" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:border-pharaoh-gold focus:outline-none">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">ملاحظات للطلاب (اختياري)</label>
+            <input type="text" id="examResultNotesInput" placeholder="مثال: آخر موعد للتظلم الخميس القادم" class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:border-pharaoh-gold focus:outline-none">
+          </div>
+        </div>
+
+        <!-- Excel File Picker -->
+        <div class="border-2 border-dashed border-indigo-300 hover:border-pharaoh-gold bg-slate-50 rounded-2xl p-5 text-center transition">
+          <input type="file" id="examResultsExcelFileInput" accept=".xlsx,.xls,.csv" onchange="handleExamResultsFileSelect(this)" class="hidden">
+          <label for="examResultsExcelFileInput" class="cursor-pointer flex flex-col items-center gap-2">
+            <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center shadow-sm">
+              <i data-lucide="file-spreadsheet" class="w-7 h-7"></i>
+            </div>
+            <span class="font-black text-sm text-pharaoh-navy">اضغط هنا لاختيار شيت درجات الطلاب (.xlsx / .xls / .csv)</span>
+            <span id="examResultsSelectedFileName" class="text-xs text-slate-500">الأعمدة المدعومة تلقائياً: الرقم القومي أو الاسم + الدرجة (+ كود الطالب / ملاحظات اختيارياً)</span>
+          </label>
+        </div>
+
+        <!-- Live Preview & Matching Section -->
+        <div id="examResultsPreviewSection" class="hidden space-y-3">
+          <div id="examResultsPreviewStats" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <div class="flex items-center justify-between">
+            <h4 class="font-black text-xs text-pharaoh-navy">معاينة التوزيع التلقائي للدرجات قبل النشر (أول 50 صف):</h4>
+            <span id="examResultsPreviewBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800"></span>
+          </div>
+
+          <div class="overflow-x-auto max-h-64 border border-slate-200 rounded-2xl">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-pharaoh-navy text-pharaoh-goldLight sticky top-0">
+                <tr>
+                  <th class="p-2.5">#</th>
+                  <th class="p-2.5">اسم الطالب في الشيت</th>
+                  <th class="p-2.5">الرقم القومي</th>
+                  <th class="p-2.5 text-center">الدرجة</th>
+                  <th class="p-2.5 text-center">التقدير / الحالة</th>
+                  <th class="p-2.5">حالة الربط التلقائي</th>
+                </tr>
+              </thead>
+              <tbody id="examResultsPreviewTableBody" class="divide-y divide-slate-100 bg-white">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="examResultsUploadFeedback" class="hidden rounded-2xl p-4 text-xs"></div>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeModal('uploadExamResultsModal')" class="px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+            إغلاق
+          </button>
+          <button type="button" id="confirmUploadExamResultsBtn" onclick="confirmUploadExamResults()" disabled class="px-6 py-2.5 bg-pharaoh-navy hover:bg-pharaoh-navyLight disabled:opacity-40 text-pharaoh-gold font-black text-xs sm:text-sm rounded-xl shadow-lg flex items-center gap-2 transition">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>نشر وتوزيع الدرجات على الطلاب سحابياً</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Doctor/Admin View Full Exam Result Sheet (استعراض كشف درجات اختبار بالكامل) -->
+  <div id="viewExamResultSheetModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl border border-pharaoh-gold/50 max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="min-w-0">
+          <h3 id="viewExamSheetTitle" class="font-black text-lg text-pharaoh-navy truncate">كشف درجات الاختبار</h3>
+          <p id="viewExamSheetSubtitle" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button onclick="closeModal('viewExamResultSheetModal')" class="text-slate-400 hover:text-rose-500 p-2 rounded-xl shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="viewExamSheetBody" class="mt-4 space-y-4">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-end">
+        <button type="button" onclick="closeModal('viewExamResultSheetModal')" class="px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Edit News Ticker Bar (تعديل شريط الأخبار - صلاحية الأدمن) -->
+  <div id="adminNewsTickerModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-pharaoh-gold/40 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-pharaoh-navy text-pharaoh-gold flex items-center justify-center shadow">
+            <i data-lucide="megaphone" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-lg text-pharaoh-navy">تعديل نص شريط الأخبار المتحرك</h3>
+            <p class="text-xs text-slate-500">يظهر الشريط لجميع الزوار والطلاب على المنصة ويمتد بالاتجاه العربي من اليمين إلى اليسار</p>
+          </div>
+        </div>
+        <button onclick="closeModal('adminNewsTickerModal')" class="text-slate-400 hover:text-rose-500 p-2 rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form class="mt-5 space-y-4" onsubmit="handleSaveNewsTickerSubmit(event)">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">محتوى شريط الأخبار *</label>
+          <textarea
+            id="adminNewsTickerInput"
+            rows="4"
+            required
+            placeholder="أدخل الأخبار والإعلانات الأكاديمية هنا..."
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none leading-relaxed"
+          ></textarea>
+          <p class="text-[11px] text-slate-400 mt-1">يمكنك استخدام الرموز الفاصلة مثل ( • ) أو ( ★ ) للفصل بين الأخبار.</p>
+        </div>
+
+        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            onclick="resetDefaultNewsTickerInput()"
+            class="px-3.5 py-2 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl transition"
+          >
+            استعادة النص الافتراضي
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeModal('adminNewsTickerModal')" class="px-4 py-2 text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 rounded-xl">إلغاء</button>
+            <button type="submit" id="saveNewsTickerSubmitBtn" class="px-6 py-2 text-xs sm:text-sm font-black bg-pharaoh-navy hover:bg-pharaoh-navyLight text-pharaoh-gold rounded-xl shadow transition flex items-center gap-1.5">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span>حفظ ونشر الشريط</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Upload Course Textbook (رفع كتاب المادة الدراسية - منفصل عن المحاضرات) -->
+  <div id="uploadCourseBookModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-emerald-400/40 max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow">
+            <i data-lucide="book-plus" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-lg text-pharaoh-navy">رفع كتاب المادة الدراسية (قسم الكتب)</h3>
+            <p class="text-xs text-slate-500">يتم رفع الكتاب في قسم كتب المواد المستقل عن المحاضرات ويظهر حصراً لطلاب الفرقة والشعبة المحددة</p>
+          </div>
+        </div>
+        <button onclick="closeModal('uploadCourseBookModal')" class="text-slate-400 hover:text-rose-500 p-2 rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="uploadCourseBookForm" class="mt-5 space-y-4" onsubmit="handleUploadCourseBookSubmit(event)">
+        <div class="border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-2xl p-5 text-center cursor-pointer bg-slate-50 transition" onclick="document.getElementById('bookFileInput').click()">
+          <input type="file" id="bookFileInput" accept=".pdf,.doc,.docx,.ppt,.pptx,.zip,.png,.jpg,.jpeg,.webp" class="hidden" onchange="handleBookFileSelect(this)">
+          <i data-lucide="book-up" class="w-9 h-9 text-emerald-600 mx-auto mb-2"></i>
+          <p class="text-sm font-black text-slate-700">اضغط لاختيار ملف الكتاب الإلكتروني (PDF / DOCX / PPTX...)</p>
+          <p id="bookSelectedFileName" class="text-xs text-slate-400 mt-1">أقصى حجم مسموح: 100 ميجابايت</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">اسم المادة الدراسية *</label>
+            <input type="text" id="bookSubjectInput" required placeholder="مثال: نظم دعم القرار" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">عنوان كتاب المادة *</label>
+            <input type="text" id="bookTitleInput" required placeholder="مثال: المرجع المعتمد في نظم دعم القرار" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">اسم المؤلف / أستاذ المادة</label>
+            <input type="text" id="bookAuthorInput" placeholder="مثال: أ.د. أحمد حسن" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الطبعة / الإصدار (اختياري)</label>
+            <input type="text" id="bookEditionInput" placeholder="مثال: الطبعة 2026-2027" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الفرقة الدراسية *</label>
+            <select id="bookYearInput" onchange="syncDepartmentSelectByYear('bookYearInput', 'bookDeptInput')" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none bg-white">
+              <option value="1">الفرقة الأولى</option>
+              <option value="2" selected>الفرقة الثانية</option>
+              <option value="3">الفرقة الثالثة</option>
+              <option value="4">الفرقة الرابعة</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">الشعبة / القسم *</label>
+            <select id="bookDeptInput" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none bg-white">
+              <option value="MIS" selected>نظم معلومات الأعمال</option>
+              <option value="BA">إدارة الأعمال</option>
+              <option value="CS">علوم الحاسب</option>
+              <option value="THM">سياحة وإدارة الضيافة</option>
+              <option value="TG">الإرشاد السياحي</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">وصف أو ملاحظات عن الكتاب (اختياري)</label>
+            <textarea id="bookNotesInput" rows="2" placeholder="فصول الكتاب المقررة أو ملاحظات للمذاكرة..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-pharaoh-gold outline-none"></textarea>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeModal('uploadCourseBookModal')" class="px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 rounded-xl">إلغاء</button>
+          <button type="submit" id="uploadCourseBookSubmitBtn" class="px-6 py-2.5 text-xs sm:text-sm font-black bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl shadow-md transition flex items-center gap-2">
+            <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+            <span>رفع ونشر كتاب المادة</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Bulk Import Student Registered Courses via Excel (رفع إكسيل المواد المسجلة للطلبة) -->
+  <div id="adminBulkImportCoursesModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl border border-indigo-400/40 max-h-[92vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow">
+            <i data-lucide="book-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-lg text-pharaoh-navy">رفع شيت إكسيل المواد المسجلة للطلبة</h3>
+            <p class="text-xs text-slate-500">اربط كل طالب بالمواد المسجلة له تلقائياً عبر أي كود جامعي أو الرقم القومي أو الاسم مهما كان عدد المواد لكل طالب</p>
+          </div>
+        </div>
+        <button onclick="closeModal('adminBulkImportCoursesModal')" class="text-slate-400 hover:text-rose-500 p-2 rounded-xl">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-4">
+        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="space-y-1 text-right">
+            <h4 class="text-xs sm:text-sm font-black text-indigo-900">صيغ التجميع التلقائي المدعومة:</h4>
+            <p class="text-[11px] sm:text-xs text-indigo-800 leading-relaxed">
+              • <strong>نظام الصفوف المتعددة (أو الخلايا المدمجة):</strong> يتعرف النظام تلقائياً على أي كود طالب (أو رقم قومي أو اسم) متكرر عبر عدة صفوف — سواء 5 أو 6 أو 10 مواد أو أكثر — ويجمعها كلها لحساب الطالب نفسه.<br>
+              • <strong>نظام الأعمدة الأفقية:</strong> صف واحد لكل طالب مع عمود <span class="font-mono font-bold">المواد</span> أو أعمدة <span class="font-mono font-bold">مادة 1، مادة 2...</span> — ويتم التعرف التلقائي والربط بكل طالب فوراً.
+            </p>
+          </div>
+          <button type="button" onclick="downloadCourseRegistrationsTemplate()" class="px-4 py-2.5 bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs rounded-xl shadow flex items-center gap-1.5 whitespace-nowrap shrink-0 transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>تحميل نموذج المواد المسجلة (.xlsx)</span>
+          </button>
+        </div>
+
+        <div class="border-2 border-dashed border-indigo-300 hover:border-pharaoh-gold rounded-2xl p-5 text-center cursor-pointer bg-slate-50 transition" onclick="document.getElementById('bulkCoursesFileInput').click()">
+          <input type="file" id="bulkCoursesFileInput" multiple accept=".xlsx,.xls,.csv" class="hidden" onchange="handleBulkCoursesFileSelect(event)">
+          <i data-lucide="file-spreadsheet" class="w-9 h-9 text-indigo-600 mx-auto mb-2"></i>
+          <p class="text-sm font-black text-slate-700">اضغط لاختيار شيت المواد المسجلة للطلبة (.xlsx / .xls / .csv) — يمكنك اختيار أكثر من ملف</p>
+          <p id="bulkCoursesSelectedFileName" class="text-xs text-slate-400 mt-1">عند رفع شيت ثانٍ يتم دمجه وإضافته للمواد السابقة دون مسح الشيت الأول</p>
+        </div>
+
+        <div id="bulkCoursesPreviewSection" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-100 p-3 rounded-xl text-xs">
+            <span id="bulkCoursesSummaryText" class="font-bold text-slate-800"></span>
+            <div class="flex items-center gap-3 font-bold text-slate-700">
+              <span>نظام التحديث:</span>
+              <select id="bulkCoursesImportMode" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white font-bold">
+                <option value="merge" selected>دمج وإضافة المواد مع الشيتات المرفوعة سابقاً</option>
+                <option value="replace">استبدال مواد الطالب بالمرفوع فقط</option>
+              </select>
+              <button type="button" onclick="resetBulkCoursesModal()" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-black transition">
+                مسح المعاينة
+              </button>
+            </div>
+          </div>
+
+          <div class="max-h-64 overflow-auto border border-slate-200 rounded-2xl custom-scrollbar">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-pharaoh-navyDark text-pharaoh-goldLight sticky top-0">
+                <tr>
+                  <th class="p-2.5">#</th>
+                  <th class="p-2.5">الطالب المطابق</th>
+                  <th class="p-2.5">الكود / الرقم القومي</th>
+                  <th class="p-2.5 text-center">عدد المواد</th>
+                  <th class="p-2.5">المواد المسجلة المكتشفة</th>
+                  <th class="p-2.5">الحالة</th>
+                </tr>
+              </thead>
+              <tbody id="bulkCoursesPreviewTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="bulkCoursesResultBox" class="hidden rounded-2xl p-4 border text-xs space-y-2"></div>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-3">
+          <button type="button" onclick="resetBulkCoursesModal(); closeModal('adminBulkImportCoursesModal');" class="px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 rounded-xl">إغلاق</button>
+          <button type="button" id="bulkCoursesConfirmBtn" onclick="confirmBulkCoursesUpload()" disabled class="px-6 py-2.5 text-xs sm:text-sm font-black bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white rounded-xl shadow-md transition flex items-center gap-2">
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+            <span>حفظ واعتماد المواد للطلبة</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ملاحظة أمنية: أزيلت طبقة قفل النظام ولوحة تحكم المطور نهائياً بطلب مالك المنظومة -->
+
+  <!-- Main Application Logic Script -->
+  <script src="/app.js"></script>
+</body>
+</html>
+

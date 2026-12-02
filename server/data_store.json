@@ -1,0 +1,36 @@
+{
+  "students": [],
+  "deletedStudents": [],
+  "studentImportBatches": [],
+  "doctors": [],
+  "lectures": [],
+  "books": [],
+  "videoLectures": [],
+  "cloudLinks": [],
+  "assignments": [],
+  "submissions": [],
+  "examSchedules": [],
+  "lectureSchedules": [],
+  "scheduleImages": [],
+  "courses": [],
+  "courseRegistrations": [],
+  "examResults": [],
+  "chatMessages": [],
+  "siteSettings": {
+    "newsTickerText": "معاهد الفراعنة العليا للحاسب الآلي ونظم المعلومات والإدارة والسياحة والفنادق ★ لعام دراسي 2026-2027 • أهلاً بكم في البوابة الأكاديمية والتعليمية الرسمية لمعاهد الفراعنة العليا • نظم معلومات الأعمال • إدارة الأعمال • علوم الحاسب • الدراسات السياحية وإدارة الضيافة والفنادق والإرشاد السياحي",
+    "licenseState": {
+      "status": "ACTIVE",
+      "message": "",
+      "contactInfo": "",
+      "updatedAt": null
+    },
+    "updatedAt": "2026-12-01T14:48:36.845Z"
+  },
+  "_deletedIds": [],
+  "_meta": {
+    "updatedAt": "2026-12-01T14:48:36.846Z",
+    "version": 2,
+    "demoPurgedV1": true,
+    "defaultCoursesPurgedV2": true
+  }
+}
