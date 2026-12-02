@@ -698,6 +698,61 @@ function openAdminNewsTickerModal() {
   openModal('adminNewsTickerModal');
 }
 
+function openAdminChangePasswordModal() {
+  if (!state.user || state.user.role !== 'ADMIN') {
+    showToast('تغيير كلمة المرور مخصص لمسؤول النظام فقط', 'error');
+    return;
+  }
+  ['adminCurrentPasswordInput', 'adminNewPasswordInput', 'adminConfirmPasswordInput'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  openModal('adminChangePasswordModal');
+}
+
+async function handleAdminChangePasswordSubmit(e) {
+  e.preventDefault();
+  if (!state.user || state.user.role !== 'ADMIN') {
+    showToast('هذه الصلاحية مخصصة لمسؤول النظام فقط', 'error');
+    return;
+  }
+  const current = document.getElementById('adminCurrentPasswordInput')?.value || '';
+  const next = document.getElementById('adminNewPasswordInput')?.value || '';
+  const confirmPass = document.getElementById('adminConfirmPasswordInput')?.value || '';
+  if (!current.trim() || !next.trim() || !confirmPass.trim()) {
+    showToast('يرجى ملء كل الحقول', 'error');
+    return;
+  }
+  if (next.trim().length < 8) {
+    showToast('كلمة المرور الجديدة يجب ألا تقل عن 8 أحرف', 'error');
+    return;
+  }
+  if (next !== confirmPass) {
+    showToast('تأكيد كلمة المرور الجديدة غير متطابق', 'error');
+    return;
+  }
+  const btn = document.getElementById('adminChangePasswordSubmitBtn');
+  if (btn) btn.disabled = true;
+  try {
+    const res = await fetch('/api/admin/change-password', {
+      method: 'POST',
+      headers: getAdminAuthHeaders(),
+      body: JSON.stringify({ currentPassword: current, newPassword: next })
+    });
+    const data = await res.json();
+    if (res.ok && data.success) {
+      closeModal('adminChangePasswordModal');
+      showToast('تم تغيير كلمة مرور الأدمن وحفظها بشكل دائم ✓', 'success');
+    } else {
+      showToast(data.error || 'تعذر تغيير كلمة المرور', 'error');
+    }
+  } catch (err) {
+    showToast('حدث خطأ أثناء الاتصال بالسيرفر', 'error');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
 function resetDefaultNewsTickerInput() {
   const input = document.getElementById('adminNewsTickerInput');
   if (input) input.value = DEFAULT_NEWS_TICKER_TEXT;
@@ -3627,6 +3682,10 @@ function getAdminDashboardViewHTML() {
           <button onclick="openAdminNewsTickerModal()" class="px-4 py-2.5 bg-amber-500/20 hover:bg-amber-500/30 text-pharaoh-goldLight font-black text-xs sm:text-sm rounded-xl border border-pharaoh-gold/40 transition flex items-center gap-2">
             <i data-lucide="megaphone" class="w-4 h-4"></i>
             <span>شريط الأخبار</span>
+          </button>
+          <button onclick="openAdminChangePasswordModal()" class="px-4 py-2.5 bg-slate-700 hover:bg-slate-800 text-white font-black text-xs sm:text-sm rounded-xl shadow transition flex items-center gap-2">
+            <i data-lucide="key-round" class="w-4 h-4"></i>
+            <span>تغيير كلمة مرور الأدمن</span>
           </button>
           <button onclick="openModal('uploadModal')" class="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm rounded-xl border border-white/20 transition flex items-center gap-2">
             <i data-lucide="cloud-upload" class="w-4 h-4"></i>

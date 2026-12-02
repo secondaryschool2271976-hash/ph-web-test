@@ -92,6 +92,12 @@ app.use('/api/auth', authRateLimiter);
 app.use('/api/auth/send-otp', otpRateLimiter);
 app.use('/api/auth/send-whatsapp-otp', otpRateLimiter);
 app.use('/api/auth/send-telegram-otp', otpRateLimiter);
+const adminChangePassRateLimiter = createRateLimiter({
+  windowMs: 5 * 60 * 1000,
+  max: 10,
+  message: 'محاولات كثيرة لتغيير كلمة المرور، انتظر 5 دقائق ثم حاول مجدداً'
+});
+app.use('/api/admin/change-password', adminChangePassRateLimiter);
 
 // قراءة بيانات الاتصال بـ Cloudflare R2 (مع تنظيف أي مسافات زائدة من متغيرات البيئة)
 const BUCKET_NAME = (process.env.R2_BUCKET_NAME || 'lecture-data').trim();
@@ -510,6 +516,7 @@ function getDefaultDatabaseData() {
       updatedAt: new Date().toISOString()
     },
     chatMessages: [],
+    security: {},
     _deletedIds: [],
     _meta: {
       updatedAt: new Date().toISOString(),
@@ -551,6 +558,14 @@ function normalizeDatabaseShape(parsed, defaultData) {
     courseRegistrations: Array.isArray(safe.courseRegistrations) ? safe.courseRegistrations : [],
     studentImportBatches: Array.isArray(safe.studentImportBatches) ? safe.studentImportBatches : [],
     chatMessages: Array.isArray(safe.chatMessages) ? safe.chatMessages : [],
+    security: (() => {
+      const sec = (safe.security && typeof safe.security === 'object') ? safe.security : {};
+      return {
+        adminPassHash: typeof sec.adminPassHash === 'string' ? sec.adminPassHash : '',
+        adminPassSalt: typeof sec.adminPassSalt === 'string' ? sec.adminPassSalt : '',
+        adminPassUpdatedAt: sec.adminPassUpdatedAt || null
+      };
+    })(),
     _deletedIds: Array.isArray(safe._deletedIds) ? safe._deletedIds.slice(-5000) : [],
     _meta: (safe._meta && typeof safe._meta === 'object')
       ? { ...safe._meta, demoPurgedV1: true, defaultCoursesPurgedV2: true }
@@ -695,6 +710,11 @@ function mergeDatabaseSnapshots(baseSnap, incomingSnap) {
   const bLicTs = bLic.updatedAt ? Date.parse(bLic.updatedAt) || 0 : 0;
   const mergedLicenseState = bLicTs > aLicTs ? bLic : aLic;
   const baseSettings = (aVersion >= bVersion ? a.siteSettings : b.siteSettings) || defaultData.siteSettings;
+  const aSec = (a.security && typeof a.security === 'object') ? a.security : {};
+  const bSec = (b.security && typeof b.security === 'object') ? b.security : {};
+  const aSecTs = Date.parse(aSec.adminPassUpdatedAt || '') || 0;
+  const bSecTs = Date.parse(bSec.adminPassUpdatedAt || '') || 0;
+  const mergedSecurity = bSecTs >= aSecTs ? bSec : aSec;
 
   return {
     students: mergedStudents,
@@ -714,6 +734,7 @@ function mergeDatabaseSnapshots(baseSnap, incomingSnap) {
     courseRegistrations: mergedCourseRegs,
     examResults: mergedExamResults,
     chatMessages: mergedChatMessages,
+    security: mergedSecurity,
     siteSettings: {
       ...baseSettings,
       licenseState: mergedLicenseState
@@ -2209,6 +2230,32 @@ app.post('/api/auth/doctor', (req, res) => {
 // تسجيل دخول مسؤول النظام (Admin) — محمي حصراً بالكود السري المعتمد فقط
 const ADMIN_SECRET_PASSCODE = (process.env.ADMIN_PASSCODE || '').trim();
 
+// كلمة مرور الأدمن بعد أول تغيير من اللوحة تُخزن مجزأة (scrypt + ملح عشوائي) في قاعدة البيانات
+// الدائمة (R2) — لا يُحفظ نص صريح أبداً — وتظل سارية عبر إعادة النشر، بينما يبقى
+// ADMIN_PASSCODE في متغيرات البيئة قيمة ابتدائية/احتياطية فقط عند عدم وجود قيمة مخزنة.
+function getStoredAdminPasscode() {
+  const sec = db && db.security;
+  if (sec && typeof sec.adminPassHash === 'string' && sec.adminPassHash
+      && typeof sec.adminPassSalt === 'string' && sec.adminPassSalt) {
+    return sec;
+  }
+  return null;
+}
+
+function hashAdminPasscode(passcode, salt) {
+  return crypto.scryptSync(String(passcode), String(salt), 32).toString('hex');
+}
+
+function verifyAdminPasscode(cleanPasscode) {
+  const stored = getStoredAdminPasscode();
+  if (stored) {
+    const computed = Buffer.from(hashAdminPasscode(cleanPasscode, stored.adminPassSalt), 'utf-8');
+    const expected = Buffer.from(String(stored.adminPassHash), 'utf-8');
+    return computed.length === expected.length && crypto.timingSafeEqual(computed, expected);
+  }
+  return Boolean(ADMIN_SECRET_PASSCODE) && cleanPasscode === ADMIN_SECRET_PASSCODE;
+}
+
 app.post('/api/auth/admin', (req, res) => {
   const { passcode } = req.body;
   if (!passcode) {
@@ -2216,7 +2263,7 @@ app.post('/api/auth/admin', (req, res) => {
   }
 
   const clean = String(passcode).trim().replace(/\s+/g, '');
-  const isValid = !!ADMIN_SECRET_PASSCODE && clean === ADMIN_SECRET_PASSCODE;
+  const isValid = verifyAdminPasscode(clean);
 
   if (isValid) {
     return res.json({
@@ -2236,6 +2283,30 @@ app.post('/api/auth/admin', (req, res) => {
     success: false,
     error: 'كود الدخول السري لمسؤول النظام غير صحيح!'
   });
+});
+
+// تغيير كلمة مرور مسؤول النظام من لوحة التحكم (يتطلب رمز الأدمن + كلمة المرور الحالية)
+app.post('/api/admin/change-password', requireAdmin, async (req, res) => {
+  const cleanCurrent = String((req.body && req.body.currentPassword) || '').trim().replace(/\s+/g, '');
+  const cleanNew = String((req.body && req.body.newPassword) || '').trim().replace(/\s+/g, '');
+  if (!cleanCurrent || !cleanNew) {
+    return res.status(400).json({ success: false, error: 'يرجى إدخال كلمة المرور الحالية والجديدة' });
+  }
+  if (!verifyAdminPasscode(cleanCurrent)) {
+    return res.status(401).json({ success: false, error: 'كلمة المرور الحالية غير صحيحة' });
+  }
+  if (cleanNew.length < 8) {
+    return res.status(400).json({ success: false, error: 'كلمة المرور الجديدة يجب ألا تقل عن 8 أحرف' });
+  }
+  const salt = crypto.randomBytes(16).toString('hex');
+  db.security = {
+    ...(db.security || {}),
+    adminPassHash: hashAdminPasscode(cleanNew, salt),
+    adminPassSalt: salt,
+    adminPassUpdatedAt: new Date().toISOString()
+  };
+  await saveDatabase();
+  return res.json({ success: true, message: 'تم تغيير كلمة مرور مسؤول النظام وحفظها بشكل دائم' });
 });
 
 // ========================================================
